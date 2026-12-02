@@ -1,76 +1,129 @@
-# SprintTask — Sprint 1 MVP
+# SprintTask – Final Project
 
-A responsive task-management web app for adding, viewing, editing, completing, and deleting tasks. Tasks are saved in the browser's localStorage.
+## Project Description
 
-## Tech stack
+SprintTask is a web-based task management application designed to help users organize daily responsibilities, track progress, and improve productivity. The application uses JavaScript, HTML, CSS, and browser localStorage.
 
-JavaScript (ES modules), HTML/CSS, Vite, Vitest, GitHub Actions, Vercel.
+## Application Features
 
-## Local setup
+- Create new tasks.
+- Edit existing tasks.
+- Delete tasks.
+- Mark tasks as completed or active.
+- Filter tasks by completion status.
+- Track task completion progress.
+- Save tasks automatically using localStorage.
+- Validate user input and display error messages.
 
-Requires Node.js 20.19+ or 22.12+ and npm.
+## Local Setup Instructions
 
-```bash
-npm install
-npm run dev
-```
+Requirements: Node.js 22, npm, and Git.
 
-Open the local URL printed by Vite (usually `http://localhost:5173`).
+Clone the repository:
 
-## Usage
+`git clone https://github.com/baileyfaircloth-ctrl/SprintTask-MVP-1.git`
 
-Enter a task title and click **Add task**. Check a box to mark it complete, select **Edit** to rename, or **Delete** to remove. Blank titles and titles over 100 characters are rejected. Tasks persist after refresh in the same browser.
+Open the project directory:
 
-## Testing and production build
+`cd SprintTask-MVP-1`
 
-```bash
-npm test
-npm run build
-npm run preview
-```
+Install dependencies:
 
-Vitest covers title validation, creation, listing, updating, completion, deletion, missing IDs, and corrupted stored data. The GitHub Actions workflow runs tests and build on PRs and pushes to `main`. These are unit tests; browser end-to-end tests are a future enhancement.
+`npm install`
 
-## Deploy to Vercel
+Start the application:
 
-1. Push this project to a **public GitHub repository**.
-2. Sign into Vercel and choose **Add New → Project**.
-3. Import your repository. Vercel should detect Vite. Build command: `npm run build`; output: `dist`.
-4. Deploy. Copy your generated URL below.
-5. Enable Git integration: subsequent pushes to `main` automatically trigger production deployments.
-6. Test add/edit/complete/delete, invalid empty input, and refresh on the live site.
+`npm run dev`
 
-**GitHub URL:** `ADD_YOUR_PUBLIC_GITHUB_URL`
+Open the local URL displayed in the terminal.
 
-**Live app URL:** `ADD_YOUR_VERCEL_URL`
+## Application Architecture
 
-**Jira project URL:** `ADD_YOUR_JIRA_URL`
+| File | Responsibility |
+|---|---|
+| index.html | Application entry point |
+| main.js | Application initialization |
+| task.js | Task model and factory |
+| taskService.js | Business logic and storage |
+| taskController.js | User interactions |
+| taskView.js | Task rendering |
+| style.css | Application styling |
+| task.test.js | Automated testing |
+| vercel.json | Deployment configuration |
 
-## Architecture
+## Design Patterns
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for MVC design, data flow, and decisions. See [docs/SPRINT1.md](docs/SPRINT1.md) for user stories and a suggested branch/PR workflow.
+### Model-View-Controller (MVC)
 
-## Screenshots
+The MVC pattern separates data, presentation, and application control. The model defines task objects, the view displays tasks, and the controller manages user interactions. This pattern was selected to improve maintainability, organization, and testing.
 
-After launching the app, take screenshots of (1) an empty task list, (2) several tasks with a completed task, and (3) an invalid-input message. Save them under `docs/screenshots/` and embed them here before submission.
+### Factory Pattern
 
-## Troubleshooting
+The Factory Pattern is implemented through the createTask function in task.js. This function creates consistent task objects containing an ID, validated title, completion status, and creation timestamp. This pattern reduces duplicate code and ensures consistent object creation.
 
-- `npm: command not found`: install Node.js LTS, reopen Terminal, and check `node -v` and `npm -v`.
-- Port already used: Vite may print a different local URL; open the printed URL.
-- Tasks disappear: browser storage may have been cleared or private mode may not persist data.
-- GitHub Actions fails: check that `npm install` succeeds locally; commit the generated `package-lock.json`.
-- Vercel 404 or build error: verify root directory, build command, and output directory (`dist`).
+## Testing
 
-## Known limitations / next sprint
+The project includes 22 automated test cases covering:
 
-No user accounts, collaboration, cloud database, due dates, categories, or automated browser E2E tests. All data stays in one browser. Next sprint: add due dates, filters, and optional account-backed synchronization.
+- Unit testing
+- Business logic testing
+- Integration testing
+- Input validation
+- Error handling
+- Data persistence
 
-## Sprint 1 Feature Development
+Run the automated tests using:
 
-This sprint implements the core task management
-features, including creating, editing, completing,
-and deleting tasks.
+`npx vitest run`
 
-The application uses MVC architecture to separate
-business logic from the user interface.
+Manual production testing covered task creation, editing, deletion, completion, filtering, persistence, and invalid input.
+
+## CI/CD Pipeline
+
+GitHub Actions automatically installs dependencies, runs automated tests, and builds the application when configured branches receive changes or pull requests target main.
+
+Vercel automatically deploys changes merged into the main branch through its GitHub integration.
+
+This automation reduces manual work, helps identify bugs, and improves deployment consistency.
+
+## Troubleshooting and Debugging Guide
+
+| Problem | Solution |
+|---|---|
+| Dependencies are missing | Run npm install. |
+| Application does not start | Verify Node.js is installed and run npm run dev. |
+| Tests fail | Run npx vitest run and review the failing test messages. |
+| Import errors | Verify filenames and relative import paths. |
+| Tasks do not save | Check browser localStorage permissions. |
+| Invalid task title | Enter a nonempty title of 100 characters or fewer. |
+| Deployment fails | Review Vercel deployment logs and GitHub Actions results. |
+
+Use the browser developer console to identify JavaScript errors. Review GitHub Actions logs to troubleshoot automated testing and build failures.
+
+## Sprint 3 Improvements
+
+- Documented the Factory design pattern.
+- Maintained MVC architecture.
+- Implemented task filtering.
+- Corrected test import paths.
+- Expanded automated testing.
+- Configured GitHub Actions.
+- Merged Sprint 3 changes through a pull request.
+- Verified automatic Vercel deployment.
+- Conducted manual application testing.
+
+## Project Links
+
+GitHub Repository:
+https://github.com/baileyfaircloth-ctrl/SprintTask-MVP-1
+
+Live Application:
+https://sprint-task-mvp-1-nimr.vercel.app
+
+## Developer
+
+Bailey Faircloth
+
+## Project Status
+
+Sprint 3 features merged and deployed. Manual application testing completed.
